@@ -1,0 +1,13 @@
+﻿Month,Number of samples,Storm Flow,Base Flow
+January,9,0,0
+February,101,0,0
+March,93,0,0
+April,153,0.653594771,0
+May,2669,1.311352567,0.037467216
+June,2900,11.89655172,1
+July,2013,2.384500745,0.645802285
+August,1972,0,0
+September,179,0,0
+October,83,0,0
+November,66,0,0
+December,24,0,0
