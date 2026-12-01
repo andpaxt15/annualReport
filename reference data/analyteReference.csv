@@ -4,11 +4,13 @@ Acetochlor,annual,50% < Standard,,"Samples ≥ 10% of Standard* by Year,",
 Acetochlor,annual,≥ Standard,,,
 Acetochlor,monthly,Storm Flow,"*Minn. 7050 chronic standard = 3,600 ng/L",Percentage of MDA River and Stream Acetochlor ,2007
 Acetochlor,monthly,Base Flow,,"Samples ≥ 10% of Standard* by Month,",
+Acetochlor,pmr,,,"Minn. 7050 acetochlor chronic standard = 3,600 ng/L",-9999
 Atrazine,annual,10% < 50%,"*Minn. 7050 chronic standard = 10,000 ng/L",Percentage of MDA River and Stream Atrazine,2007
 Atrazine,annual,50% < Standard,"3,400 ng/L (only Class 1B, 2A, or 2Bd waters)","Samples ≥10% of Standard* by Year, ",
 Atrazine,annual,≥ Standard,,,
 Atrazine,monthly,Storm Flow,"*Minn. 7050 chronic standard = 10,000 ng/L",Percentage of MDA River and Stream Atrazine,2007
 Atrazine,monthly,Base Flow,"3,400 ng/L (only Class 1B, 2A, or 2Bd waters)","Samples ≥10% of Standard* by Month, ",
+Atrazine,pmr,,,"Minn. 7050 acetochlor chronic standard = 10,000 ng/L",-9999
 Chlorpyrifos,annual,25 ng/L < 40 ng/L (2023-current)*,*MRL lowered to 25 ng/L in 2023,Percentage of MDA River and Stream Chlorpyrifos,2013
 Chlorpyrifos,annual,40 ng/L < 41 ng/L,,"Samples with a Detection by Year, ",
 Chlorpyrifos,annual,41 ng/L < 83 ng/L**,**Minn. 7050 chronic standard = 41 ng/L,,
@@ -24,6 +26,8 @@ Clothianidin,alb,50% < Chronic Aquatic Life Benchmark (ALB),USEPA Chronic ALB = 
 Clothianidin,alb,≥ Chronic Aquatic Life Benchmark (ALB),Method Reporting Limits:,"at Tier 1,2 and 3 Locations,",
 Clothianidin,alb,,2011-2023 = 25 ng/L,,
 Clothianidin,alb,,2024-Current = 5 ng/L,,
+Clothianidin,pmr,,Monitoring intensity increased in 2018 in agricultural regions.  Shading indicates MRL = 20 ng/L (2013-2023); 5 ng/L (2024-current),USEPA clothianidin chronic invertebrate benchmark = 50 ng/L,2018
+Clothianidin,pmr,,,,2024
 Imidacloprid,annual,5 ng/L < 10 ng/L (2019-current)*,*MRL lowered to 5 ng/L in 2019,Percentage of MDA River and Stream Imidacloprid Samples,2010
 Imidacloprid,annual,10 ng/L < 20 ng/L (2018-current)**,**MRL lowered to 10 ng/L in 2018,"with a Detection by Year, ",
 Imidacloprid,annual,≥ 20 ng/L (2010-current),USEPA Chronic ALB = 10 ng/L,,
@@ -34,6 +38,9 @@ Imidacloprid,alb,≥ Chronic Aquatic Life Benchmark (ALB),Method Reporting Limit
 Imidacloprid,alb,,2010-2017 = 20 ng/L,,
 Imidacloprid,alb,,2018 = 10 ng/L,,
 Imidacloprid,alb,,2019-Current = 5 ng/L,,
+Imidacloprid,pmr,,Monitoring intensity increased in 2018 in agricultural regions.  Shading indicates MRL = 20 ng/L (2013-2017); 10 ng/L (2018); 5 ng/L (2019-current),USEPA imidacloprid chronic invertebrate benchmark = 10 ng/L,-9999
+Imidacloprid,pmr,,,,2018
+Imidacloprid,pmr,,,,2019
 all,rv10,10% < 50%,*MDA Surface Water Pesticide of Concern,Screening of Pesticide Detections ≥ 10% of a Reference Value,2021
 all,rv10,50% < Standard, ,"in Minnesota Surface Water,",
 all,rv10,≥ Standard,Pesticides with >0.5% of samples with a detection ≥ 10%,,
