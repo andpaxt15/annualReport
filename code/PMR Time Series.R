@@ -7,9 +7,9 @@ library(patchwork)
 
 #choose options
 
-  analyte="Clothianidin" #analyte
+  analyte="Imidacloprid" #analyte
   type = "pmr" #pmr time series
-  win<-250 #max concentration on graph
+  win<-80 #max concentration on graph
   #list only PMRs that are in the data file
   pmr<-c("PMR 1","PMR 4","PMR 5","PMR 6","PMR 7","PMR 8","PMR 9","PMR 10A","PMR 10U")
   
