@@ -3,7 +3,7 @@ library(tidyverse)
 library(gridExtra)
 library(patchwork)
 library(ggpubr)
-library(patchwork) 
+ 
 
 #choose options
 
@@ -20,6 +20,9 @@ library(patchwork)
   #extract title from reference table  
   title<-filter(aref,Analyte==analyte)%>%select(`Title`)%>%drop_na()%>%deframe()
 
+  #extract subtitle from reference table  
+  subtitle<-filter(aref,Analyte==analyte)%>%select(`Subtitle`)%>%drop_na()%>%deframe()
+  
   #extract caption from reference table  
   cap<-filter(aref,Analyte==analyte)%>%select(`Standard`)%>%drop_na()%>%deframe()
   
@@ -99,8 +102,9 @@ library(patchwork)
         #alternate smoothing method (lm)
         #geom_smooth(data=subset(dData,Year<mrl1),aes(x=Year,y=`Detection Frequency`,color="Detection Frequency"),method="lm",formula = y ~ poly(x, 4),linetype=1,se=F,linewidth=.6)+
         
-        #NEED TO FIX FOR 2026 (line -> smooth)
-        geom_line(data=subset(dData,Year>=mrl1[2]),aes(x=Year,y=`Detection Frequency`,color="Detection Frequency"),linetype=1,se=F,linewidth=.6)+
+        #if 2nd mrl is greater than 2 years use loess, otherwise draw a line
+        geom_smooth(data=subset(dData,Year>=mrl1[2]),aes(x=Year,y=`Detection Frequency`,color="Detection Frequency"),
+                    method=ifelse(max(dData$Year-mrl1[2]>1),'loess','lm'),linetype=1,se=F,linewidth=.6)+
         
         #draw shaded region in mrl 2
         annotate("rect", xmin = mrl1[2]-.5, xmax = max(time)+.5, ymin = conY[1], ymax = conY[6],alpha=.2)
@@ -110,14 +114,20 @@ library(patchwork)
       pl1<-pl1+  
         geom_smooth(data=subset(dData,Year<mrl1[2]),aes(x=Year,y=`Detection Frequency`,color="Detection Frequency"),span=1.5,
                     linetype=1,se=F,linewidth=.6)+
-        geom_smooth(data=subset(dData,Year>mrl1[2]),aes(x=Year,y=`Detection Frequency`,color="Detection Frequency"),span=1.5,
+        geom_smooth(data=subset(dData,Year>=mrl1[3]),aes(x=Year,y=`Detection Frequency`,color="Detection Frequency"),span=1.5,
                   linetype=1,se=F,linewidth=.6)+
-        #NEED TO FIX FOR 2026 (case if mrl 2 is greater than 1 year)
-        geom_point(data=subset(dData,Year==mrl1[2]),aes(x=Year,y=`Detection Frequency`,color="Detection Frequency"),shape=45,size=5)+
-        
         #draw shaded regions
-        annotate("rect", xmin = mrl1[2]-.5, xmax = mrl1[2]+.5, ymin = conY[1], ymax = conY[6],alpha=.2,fill="cornflowerblue")+
+        annotate("rect", xmin = mrl1[2]-.5, xmax = mrl1[3]-.5, ymin = conY[1], ymax = conY[6],alpha=.2,fill="cornflowerblue")+
         annotate("rect", xmin = mrl1[3]-.5, xmax = max(time)+.5, ymin = conY[1], ymax = conY[6],alpha=.2)
+      
+      if (mrl1[3]-mrl1[2]==1){ #case if 2nd MRL is 1 year
+        pl1<-pl1+
+          geom_point(data=subset(dData,Year==mrl1[2]),aes(x=Year,y=`Detection Frequency`,color="Detection Frequency"),shape=45,size=5)
+      }else{ #case if 2nd MRL is greater than 1 year
+        pl1<-pl1+
+        geom_smooth(data=subset(dData,Year>=mrl1[2]&Year<mrl1[3]),aes(x=Year,y=`Detection Frequency`,color="Detection Frequency"),span=1.5,
+                      linetype=1,se=F,linewidth=.6)
+      }
     }
     
     #adding concentration point data and scale  
@@ -166,12 +176,15 @@ library(patchwork)
   plot<-(plots[[1]]+plots[[2]]+plots[[3]])/
         (plots[[4]]+plots[[5]]+plots[[6]])/
           (plots[[7]]+plots[[8]]+plots[[9]])
+  #plot_spacer()
   
   #add title and captions to combined plot
   plot<- plot + plot_annotation(
     title = title,
+    subtitle = subtitle,
     caption = cap,
     theme = theme(plot.title = element_text(hjust = 0.5,face = "bold",size=11),
+                  plot.subtitle = element_text(hjust = 0.5,size=8.5),
                   plot.caption = element_text(hjust = 0.5,size=8.5)))+
     plot_layout(guides='collect') & theme(legend.position = 'bottom',
                                           legend.title = element_blank(),
