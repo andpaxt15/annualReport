@@ -1,7 +1,7 @@
-﻿Analyte,10% < 50%,50% < Standard,≥ Standard
+﻿Analyte,10% < 50% Reference Value,50% < Reference Value,≥ Reference Value
 Clothianidin*,14.9392,11.8703,17.37116
-Imidacloprid*,0,13.89693,14.64968
 Acetochlor*,9.779863,2.887044,2.129195
+Imidacloprid*,10.4806022,0.636943,0.463231
 Pyroxasulfone,7.122177,1.505501,0.463231
 Atrazine*,5.701913,0.469145,0.216528
 Metolachlor,5.521472,0.396969,0

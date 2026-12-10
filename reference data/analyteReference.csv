@@ -41,9 +41,9 @@ Imidacloprid,alb,,2019-Current = 5 ng/L,,,
 Imidacloprid,pmr,,Monitoring intensity increased in 2018 in agricultural regions.  Shading indicates MRL = 20 ng/L (2013-2017); 10 ng/L (2018); 5 ng/L (2019-current),USEPA imidacloprid chronic invertebrate benchmark = 10 ng/L,,9999
 Imidacloprid,pmr,,,,,2018
 Imidacloprid,pmr,,,,,2019
-all,rv10,10% < 50%,*MDA Surface Water Pesticide of Concern,Screening of Pesticide Detections ≥ 10% of a Reference Value,,2021
-all,rv10,50% < Standard, ,"in Minnesota Surface Water,",,
-all,rv10,≥ Standard,Pesticides with >0.5% of samples with a detection ≥ 10%,,,
+all,rv10,10% < 50% Reference Value,*MDA Surface Water Pesticide of Concern,Screening of Pesticide Detections ≥ 10% of a Reference Value,,2021
+all,rv10,50% < Reference Value, ,"in Minnesota Surface Water,",,
+all,rv10,≥ Reference Value,Pesticides with >0.5% of samples with a detection ≥ 10%,,,
 all,rv10,,of a reference value from 2021-2025 are presented,,,
 all,rv10,, ,,,
 all,rv10,,This screening does not evaluate the duration,,,

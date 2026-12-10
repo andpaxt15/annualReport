@@ -9,7 +9,7 @@ type<-"rv10"
 
 #loadfonts()
 
-aref<-read_csv(paste("analyteReference.csv",sep=""),show_col_types = F)%>%
+aref<-read_csv(paste("reference data/analyteReference.csv",sep=""),show_col_types = F)%>%
   filter(`Chart Type`==type)
 
 dlevel<-filter(aref,Analyte==analyte)%>%select(`Detection Level`)%>%drop_na()%>%deframe()
@@ -24,7 +24,7 @@ title<-str_flatten(dtitle$Title,'\n',na.rm=T)
 
 label<-str_flatten(dlabel$Standard,'\n',na.rm=T)
 
-ad<-read_csv(paste("10RV",year,".csv",sep=""),show_col_types = F)
+ad<-read_csv(paste("reference data/10RV/10RV",year,".csv",sep=""),show_col_types = F)
 
 
 color=tail(c(rgb(0/256,0/256,0/256),rgb(217/256,217/256,214/256),
@@ -36,7 +36,7 @@ ad1<-pivot_longer(ad,cols = !c(Analyte),
                   values_to = "Percentage of Samples")%>%
   mutate("Detection Level"=fct_relevel(`Detection Level`,dlevel))
 
-reaks<-ad1%>%select(Analyte)%>%unique()%>%deframe()
+breaks<-ad1%>%select(Analyte)%>%unique()%>%deframe()
 
 ad1$Analyte<-as.factor(ad1$Analyte)%>%fct_relevel(breaks)
 
@@ -99,6 +99,5 @@ p1<- ggplot(ad1,aes(x=Analyte,y=`Percentage of Samples`,fill=`Detection Level`))
                                expand=c(.01,.6))
 
 
-ggsave(paste(type,analyte,year,".tiff",sep=""),p1,width=7.5,height = 4.5,units = "in",dpi = 300)
+ggsave(paste("results/",type,analyte,year,".tiff",sep=""),p1,width=7.5,height = 4.5,units = "in",dpi = 300)
 
-p1
